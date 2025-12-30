@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NASA-Punk Observatory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300;500;700&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --const-red: #c82337;
+        --const-orange: #e06236;
+        --const-yellow: #d7ab61;
+        --const-blue: #2f4c79;
+        --bg-navy: #0e141f;
+        --line-color: #3b4e6b;
+        --text-white: #e8e8e8;
+        --text-dim: #6d7d8c;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-navy);
+        overflow: hidden;
+        font-family: 'Roboto Mono', monospace;
+        color: var(--text-white);
+        user-select: none;
+      }
+
+      .font-jura {
+        font-family: 'Jura', sans-serif;
+      }
+
+      /* Brand Stripe */
+      .brand-stripe {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        display: flex;
+        gap: 0;
+        z-index: 20;
+      }
+      .stripe-seg { height: 4px; width: 40px; }
+      .s-1 { background-color: var(--const-red); }
+      .s-2 { background-color: var(--const-orange); }
+      .s-3 { background-color: var(--const-yellow); }
+      .s-4 { background-color: var(--const-blue); }
+
+      /* Right Dock */
+      .right-dock {
+        position: absolute;
+        top: 60px;
+        right: 40px;
+        width: 320px;
+        text-align: right;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      .header-block h1 {
+        font-family: 'Jura', sans-serif;
+        font-size: 32px;
+        margin: 0;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(255,255,255,0.3);
+      }
+      .sub-text {
+        font-size: 10px;
+        color: var(--text-dim);
+        margin-top: 5px;
+        border-bottom: 1px solid var(--line-color);
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+      }
+      .sub-text b { color: var(--const-orange); }
+
+      .data-block {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .data-row {
+        font-size: 11px;
+        color: var(--text-dim);
+        background: rgba(14, 20, 31, 0.8);
+        padding: 4px 8px;
+        border-right: 2px solid var(--const-blue);
+      }
+      .data-row span { color: var(--text-white); }
+      .data-row .alert { color: var(--const-red); }
+
+      /* Vertical Controls */
+      .vertical-controls {
+        position: absolute;
+        right: 40px;
+        bottom: 40px;
+        height: 200px;
+        display: flex;
+        align-items: flex-end;
+        gap: 15px;
+        z-index: 20;
+      }
+      .v-slider-track {
+        height: 100%;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .v-ticks {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        align-items: flex-end;
+      }
+      .tick { width: 12px; height: 1px; background: var(--text-white); }
+      .tick-sub { width: 6px; height: 1px; background: var(--text-dim); }
+      
+      input[type=range].vertical {
+        writing-mode: bt-lr; /* IE */
+        -webkit-appearance: none;
+        width: 4px;
+        height: 100%;
+        background: var(--line-color);
+        outline: none;
+      }
+      input[type=range].vertical::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 16px;
+        height: 16px;
+        background: var(--const-orange);
+        cursor: pointer;
+        border: 1px solid black;
+      }
+      .v-label {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-size: 10px;
+        color: var(--text-dim);
+        letter-spacing: 2px;
+      }
+
+      /* System Monitor Container */
+      .system-monitor-container {
+        position: absolute;
+        bottom: 40px;
+        left: 40px;
+        width: 240px;
+        height: 240px;
+        border: 1px solid var(--line-color);
+        background: rgba(14, 20, 31, 0.8);
+        backdrop-filter: blur(4px);
+        z-index: 20;
+      }
+      .monitor-label {
+        position: absolute;
+        font-size: 9px;
+        color: var(--text-dim);
+        background: var(--bg-navy);
+        padding: 0 4px;
+      }
+      .label-top { top: -6px; left: 10px; }
+      .label-bottom { bottom: -20px; left: 0; width: 300px; text-align: left; }
+
+      .sun-marker {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 8px; height: 8px;
+        background: var(--const-yellow);
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--const-yellow);
+      }
+
+      .orbit-path {
+        position: absolute;
+        top: 50%; left: 50%;
+        border: 1px dashed var(--line-color);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      .planet-container {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 0; height: 0;
+      }
+      .planet-marker {
+        position: absolute;
+        width: 6px; height: 6px;
+        background: var(--text-white);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .scanner-line-sys {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 120px; height: 1px;
+        background: linear-gradient(90deg, var(--const-orange), transparent);
+        transform-origin: left center;
+        animation: radar-spin 4s linear infinite;
+      }
+      @keyframes radar-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .target-reticle {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 20px; height: 20px;
+        transform: translate(-50%, -50%);
+      }
+      .reticle-corner {
+        position: absolute;
+        width: 6px; height: 6px;
+        border: 1px solid var(--const-red);
+      }
+      .rc-tl { top: 0; left: 0; border-bottom: 0; border-right: 0; }
+      .rc-tr { top: 0; right: 0; border-bottom: 0; border-left: 0; }
+      .rc-bl { bottom: 0; left: 0; border-top: 0; border-right: 0; }
+      .rc-br { bottom: 0; right: 0; border-top: 0; border-left: 0; }
+
+      /* Planet Node Styles for System Select */
+      .nav-stage {
+        position: absolute;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        height: 100px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 20;
+        pointer-events: none;
+      }
+      .planet-node {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0.5;
+        transition: all 0.3s;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+      .planet-node:hover, .planet-node.active { opacity: 1; transform: scale(1.1); }
+      .node-label { font-size: 10px; margin-bottom: 8px; font-family: 'Jura'; letter-spacing: 1px; }
+      .planet-system {
+        width: 20px; height: 20px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .planet-body {
+        width: 10px; height: 10px;
+        background-color: var(--text-white);
+        border-radius: 50%;
+      }
+      .node-sun .planet-body { background-color: var(--const-yellow); box-shadow: 0 0 10px var(--const-yellow); width: 16px; height: 16px; }
+      .node-earth .planet-body { background-color: var(--const-blue); }
+      .node-mars .planet-body { background-color: var(--const-red); }
+      
+      /* Anaglyph/Stereo Toggle Hint */
+      .stereo-hint {
+        position: absolute;
+        top: 20px; right: 20px;
+        font-size: 10px;
+        color: var(--const-red);
+        border: 1px solid var(--const-red);
+        padding: 4px;
+        z-index: 30;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "three": "https://esm.sh/three@^0.182.0",
+    "@react-three/postprocessing": "https://esm.sh/@react-three/postprocessing@^3.0.4",
+    "@react-three/drei": "https://esm.sh/@react-three/drei@^10.7.7",
+    "@react-three/fiber": "https://esm.sh/@react-three/fiber@^9.5.0",
+    "three/examples/jsm/effects/AnaglyphEffect": "https://esm.sh/three@^0.182.0/examples/jsm/effects/AnaglyphEffect.js",
+    "three/": "https://esm.sh/three@^0.182.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

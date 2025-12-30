@@ -1,0 +1,5 @@
+{
+  "name": "Copy of NASA-Punk Observatory",
+  "description": "A procedural, offline-capable, interactive 3D solar system viewer featuring a NASA-Punk aesthetic using React Three Fiber and point-cloud rendering techniques.",
+  "requestFramePermissions": []
+}
